@@ -37,10 +37,10 @@ export default function HeroCarousel() {
   }, []);
 
   const activeImage = images[activeIndex];
-  return <div className="relative aspect-[4/3] overflow-hidden rounded-3xl" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-    <Image src={activeImage.src} alt={activeImage.alt} fill priority={activeIndex === 0} sizes="(max-width: 1024px) 100vw, 40vw" className={`object-cover ease-in-out transition-opacity duration-500 motion-reduce:duration-0 motion-reduce:transition-none ${fading ? "opacity-0" : "opacity-100"}`} />
-    <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-marrom-escuro/45 px-3 py-2" aria-label="Selecionar imagem">
-      {images.map((image, index) => <button key={image.src} type="button" onClick={() => changeImage(index)} aria-label={`Exibir ${image.alt}`} aria-current={activeIndex === index ? "true" : undefined} className={`h-2.5 w-2.5 rounded-full border border-white/80 transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${activeIndex === index ? "bg-white" : "bg-white/35 hover:bg-white/70"}`} />)}
+  return <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-areia shadow-elevada sm:aspect-[5/4] lg:aspect-[4/5]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <Image src={activeImage.src} alt={activeImage.alt} fill priority={activeIndex === 0} sizes="(max-width: 1024px) 100vw, 45vw" className={`object-cover ease-in-out transition-opacity duration-500 motion-reduce:duration-0 motion-reduce:transition-none ${fading ? "opacity-0" : "opacity-100"}`} />
+    <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-tinta/40 px-3 py-2 backdrop-blur-sm" aria-label="Selecionar imagem">
+      {images.map((image, index) => <button key={image.src} type="button" onClick={() => changeImage(index)} aria-label={`Exibir ${image.alt}`} aria-current={activeIndex === index ? "true" : undefined} className={`h-2 rounded-full transition-all duration-300 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${activeIndex === index ? "w-6 bg-white" : "w-2 bg-white/45 hover:bg-white/75"}`} />)}
     </div>
   </div>;
 }

@@ -1,9 +1,11 @@
+import { TagIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 export const categoria = defineType({
   name: "categoria",
   title: "Categoria",
   type: "document",
+  icon: TagIcon,
   fields: [
     defineField({
       name: "nome",

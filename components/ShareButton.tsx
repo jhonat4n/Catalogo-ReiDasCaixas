@@ -44,7 +44,7 @@ export default function ShareButton({ title }: { title: string }) {
     await copyLink();
   };
 
-  return <button type="button" onClick={share} aria-label={copied ? "Link do produto copiado" : `Compartilhar ${title}`} className="inline-flex items-center gap-2 rounded-full border border-dourado/50 bg-white px-4 py-2.5 text-marrom-escuro transition-colors hover:bg-creme">
+  return <button type="button" onClick={share} aria-label={copied ? "Link do produto copiado" : `Compartilhar ${title}`} className="inline-flex items-center gap-2 rounded-full border border-tinta/15 px-4 py-2.5 text-sm font-semibold text-tinta transition-colors hover:border-tinta">
     {copied ? <Check size={18} aria-hidden="true" /> : canShare ? <Share2 size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
     <span>{copied ? "Link copiado" : "Compartilhar"}</span>
   </button>;

@@ -10,17 +10,69 @@
   box-sizing: border-box;
 }
 
-:where(a, button, input, select):focus-visible {
-  outline: 3px solid #e4312b;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #b8862b;
   outline-offset: 3px;
 }
 
-:where(a, button, input, select):focus:not(:focus-visible) {
+:where(a, button, input, select, textarea):focus:not(:focus-visible) {
   outline: none;
 }
 
 body {
   margin: 0;
-  background: #fdf6ec;
+  background: #faf6f0;
   color: #3b2a1e;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(255, 198, 41, 0.45);
+  color: #241912;
+}
+
+@layer components {
+  /* Rótulo pequeno em caixa alta com fio dourado, usado acima dos títulos. */
+  .rotulo {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-rotulo text-ouro;
+  }
+  .rotulo::before {
+    content: "";
+    @apply h-px w-8 bg-ouro/70;
+  }
+  .botao-primario {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-tinta px-6 py-3.5 text-sm font-semibold tracking-wide text-marfim transition-all duration-200 hover:-translate-y-0.5 hover:bg-marrom-escuro hover:shadow-elevada motion-reduce:hover:translate-y-0;
+  }
+  .botao-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-tinta/20 bg-transparent px-6 py-3.5 text-sm font-semibold tracking-wide text-tinta transition-colors duration-200 hover:border-tinta hover:bg-tinta hover:text-marfim;
+  }
+  .link-sublinhado {
+    @apply relative inline-flex items-center gap-1.5 text-sm font-semibold text-tinta after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-100 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-50;
+  }
+  .campo {
+    @apply w-full rounded-full border border-tinta/15 bg-white px-5 py-3 text-sm text-tinta outline-none transition-colors placeholder:text-tinta/40 focus:border-ouro;
+  }
+}
+
+@layer utilities {
+  /* Títulos em Fraunces: peso mais leve e espaçamento justo para um visual editorial.
+     O ajuste de .font-bold suaviza os títulos das páginas que ainda usam a classe. */
+  .font-titulo {
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    letter-spacing: -0.015em;
+  }
+  .font-titulo.font-bold {
+    font-weight: 500;
+  }
 }

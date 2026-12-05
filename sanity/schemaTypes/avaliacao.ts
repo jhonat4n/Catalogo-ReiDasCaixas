@@ -1,9 +1,11 @@
+import { StarIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 export const avaliacao = defineType({
   name: "avaliacao",
   title: "Avaliação",
   type: "document",
+  icon: StarIcon,
   fields: [
     defineField({ name: "nome", title: "Nome do cliente", type: "string", validation: (rule) => rule.required().max(100) }),
     defineField({

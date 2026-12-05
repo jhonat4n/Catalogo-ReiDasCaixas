@@ -1,12 +1,25 @@
+import { PackageIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 export const produto = defineType({
   name: "produto",
   title: "Produto",
   type: "document",
+  icon: PackageIcon,
+  groups: [
+    { name: "principal", title: "Informações", default: true },
+    { name: "fotos", title: "Fotos" },
+    { name: "venda", title: "Preço e disponibilidade" },
+  ],
+  orderings: [
+    { title: "Nome (A–Z)", name: "nomeAsc", by: [{ field: "nome", direction: "asc" }] },
+    { title: "Menor preço", name: "precoAsc", by: [{ field: "preco", direction: "asc" }] },
+    { title: "Editados recentemente", name: "recentes", by: [{ field: "_updatedAt", direction: "desc" }] },
+  ],
   fields: [
     defineField({
       name: "sku",
+      group: "principal",
       title: "Código / SKU",
       type: "string",
       description: "Código usado para identificar a peça no catálogo e nos atendimentos via WhatsApp.",
@@ -22,6 +35,7 @@ export const produto = defineType({
     }),
     defineField({
       name: "unidadesDisponiveis",
+      group: "venda",
       title: "Unidades disponíveis",
       type: "array",
       description: "Obrigatório. Marque pelo menos uma unidade onde este produto está disponível.",
@@ -34,6 +48,7 @@ export const produto = defineType({
     }),
     defineField({
       name: "nome",
+      group: "principal",
       title: "Nome",
       type: "string",
       description: "Obrigatório. Este nome será exibido no catálogo.",
@@ -41,6 +56,7 @@ export const produto = defineType({
     }),
     defineField({
       name: "slug",
+      group: "principal",
       title: "Endereço do produto (slug)",
       type: "slug",
       description: "Obrigatório. Use Gerar para criar o endereço a partir do nome do produto.",
@@ -49,6 +65,7 @@ export const produto = defineType({
     }),
     defineField({
       name: "categoria",
+      group: "principal",
       title: "Categoria",
       type: "reference",
       description: "Obrigatório. Escolha uma categoria já cadastrada.",
@@ -57,6 +74,7 @@ export const produto = defineType({
     }),
     defineField({
       name: "descricao",
+      group: "principal",
       title: "Descrição",
       type: "text",
       rows: 5,
@@ -65,6 +83,7 @@ export const produto = defineType({
     }),
     defineField({
       name: "preco",
+      group: "venda",
       title: "Preço",
       type: "number",
       description: "Opcional. Informe o preço em reais, sem digitar o símbolo R$.",
@@ -72,6 +91,7 @@ export const produto = defineType({
     }),
     defineField({
       name: "imagens",
+      group: "fotos",
       title: "Fotos do produto",
       type: "array",
       description: "Opcional. Adicione uma ou mais fotos: use o botão deste campo para selecionar ou enviar imagens. Arraste cada foto para mudar a ordem.",
@@ -92,21 +112,25 @@ export const produto = defineType({
     }),
     defineField({
       name: "disponivel",
+      group: "venda",
       title: "Disponível",
+      description: "Desmarque quando a peça estiver fora de estoque.",
       type: "boolean",
       initialValue: true,
     }),
     defineField({
       name: "destaque",
+      group: "venda",
       title: "Destaque",
+      description: "Marque para exibir a peça na seção de destaques da página inicial.",
       type: "boolean",
       initialValue: false,
     }),
   ],
   preview: {
-    select: { title: "nome", media: "imagens.0", sku: "sku", categoria: "categoria.nome" },
-    prepare({ title, media, sku, categoria }) {
-      const details = [sku ? `Código: ${sku}` : undefined, categoria]
+    select: { title: "nome", media: "imagens.0", sku: "sku", categoria: "categoria.nome", disponivel: "disponivel", destaque: "destaque" },
+    prepare({ title, media, sku, categoria, disponivel, destaque }) {
+      const details = [destaque ? "★ Destaque" : undefined, disponivel === false ? "Indisponível" : undefined, sku ? `Código: ${sku}` : undefined, categoria]
         .filter(Boolean)
         .join(" · ");
       return {

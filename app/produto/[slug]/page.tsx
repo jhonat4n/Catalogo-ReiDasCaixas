@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ChevronRight, Ruler, Sparkles, Store } from "lucide-react";
 import FavoriteButton from "@/components/FavoriteButton";
 import ProductGallery from "@/components/ProductGallery";
 import ShareButton from "@/components/ShareButton";
@@ -17,6 +18,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return { title: product.nome, description, openGraph: { type: "website", title: product.nome, description, images: ["/images/Logo.png"] }, other: { "instagram:site": "@rei_das_caixas" } };
 }
 
+const formatPrice = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
 export default async function ProdutoPage({ params }: { params: { slug: string } }) {
   const [product, stores] = await Promise.all([getProdutoBySlug(params.slug), getLojas()]);
   if (!product) notFound();
@@ -25,18 +28,31 @@ export default async function ProdutoPage({ params }: { params: { slug: string }
   const storePhones = Object.fromEntries(stores.map((store) => [store.unidade, store.whatsapp]));
 
   const galleryImages = images.map((image, index) => ({ url: urlForImage(image).url(), alt: `${product.nome} — imagem ${index + 1}` }));
-  return <main className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
-    <Link href="/catalogo" className="text-sm font-semibold text-vermelho hover:underline">← Voltar ao catálogo</Link>
-    <div className="mt-8 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+  return <main className="mx-auto max-w-7xl px-6 pb-20 pt-8 lg:px-10">
+    <nav aria-label="Você está em" className="flex flex-wrap items-center gap-1.5 text-xs text-tinta/50">
+      <Link href="/" className="hover:text-tinta">Início</Link><ChevronRight size={13} aria-hidden="true" />
+      <Link href="/catalogo" className="hover:text-tinta">Catálogo</Link>
+      {product.categoria && <><ChevronRight size={13} aria-hidden="true" /><Link href={`/categoria/${product.categoria.slug}`} className="hover:text-tinta">{product.categoria.nome}</Link></>}
+      <ChevronRight size={13} aria-hidden="true" /><span className="text-tinta/80" aria-current="page">{product.nome}</span>
+    </nav>
+    <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
       <ProductGallery productName={product.nome} images={galleryImages} />
-      <section>
-        <p className="text-sm font-bold uppercase tracking-[0.15em] text-vermelho">{product.categoria?.nome ?? "Artesanato"}</p>
-        <h1 className="mt-3 font-titulo text-4xl font-bold leading-tight text-marrom-escuro sm:text-5xl">{product.nome}</h1>
-        {product.sku && <p className="mt-2 text-sm font-medium text-marrom-escuro/55">Cód. {product.sku}</p>}
-        {product.descricao && <p className="mt-6 whitespace-pre-line text-lg leading-8 text-marrom-escuro/75">{product.descricao}</p>}
-        {product.preco != null && <p className="mt-7 font-titulo text-3xl font-bold text-marrom-escuro">R$ {product.preco.toFixed(2).replace(".", ",")}</p>}
-        <div className="mt-6 flex flex-wrap gap-3"><FavoriteButton product={product} /><ShareButton title={product.nome} /></div>
-        <div className="mt-8"><p className="text-sm font-bold text-marrom-escuro">Disponível nas lojas</p><div className="mt-3"><StoreAvailabilityBadge stores={availableStores} storePhones={storePhones} productName={product.nome} productSku={product.sku} /></div></div>
+      <section className="lg:sticky lg:top-28 lg:self-start">
+        <p className="rotulo">{product.categoria?.nome ?? "Artesanato"}</p>
+        <h1 className="mt-4 font-titulo text-4xl leading-[1.1] text-tinta sm:text-5xl">{product.nome}</h1>
+        {product.sku && <p className="mt-3 text-sm text-tinta/50">Código {product.sku}</p>}
+        {product.preco != null && <p className="mt-6 font-titulo text-3xl text-tinta">{formatPrice(product.preco)}</p>}
+        {product.descricao && <p className="mt-6 whitespace-pre-line border-t border-tinta/10 pt-6 leading-8 text-tinta/70">{product.descricao}</p>}
+        <div className="mt-8 rounded-3xl border border-tinta/10 bg-white p-6 shadow-suave">
+          <p className="flex items-center gap-2 text-sm font-semibold text-tinta"><Store size={16} className="text-ouro" aria-hidden="true" /> {availableStores.length ? "Disponível nas lojas" : "Consulte a disponibilidade"}</p>
+          <p className="mt-1 text-sm text-tinta/55">Fale com a unidade pelo WhatsApp para confirmar estoque, medidas e personalização.</p>
+          {availableStores.length > 0 && <div className="mt-5"><StoreAvailabilityBadge stores={availableStores} storePhones={storePhones} productName={product.nome} productSku={product.sku} size="lg" /></div>}
+        </div>
+        <div className="mt-5 flex flex-wrap gap-3"><FavoriteButton product={product} /><ShareButton title={product.nome} /></div>
+        <ul className="mt-8 grid gap-3 text-sm text-tinta/60">
+          <li className="flex items-center gap-3"><Sparkles size={16} className="text-ouro" aria-hidden="true" /> Personalização com gravação a laser sob consulta</li>
+          <li className="flex items-center gap-3"><Ruler size={16} className="text-ouro" aria-hidden="true" /> Medidas e acabamentos confirmados no atendimento</li>
+        </ul>
       </section>
     </div>
   </main>;

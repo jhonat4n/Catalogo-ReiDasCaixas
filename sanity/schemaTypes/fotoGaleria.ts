@@ -1,9 +1,11 @@
+import { ImagesIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 export const fotoGaleria = defineType({
   name: "fotoGaleria",
   title: "Foto da galeria",
   type: "document",
+  icon: ImagesIcon,
   fields: [
     defineField({
       name: "imagem",

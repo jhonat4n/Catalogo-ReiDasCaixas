@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Lora } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -10,7 +10,7 @@ import ReviewPopup from "@/components/ReviewPopup";
 import { getAvaliacoesPublicas } from "@/lib/sanity-client";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const lora = Lora({ subsets: ["latin"], variable: "--font-lora", weight: ["700"] });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-titulo", axes: ["opsz", "SOFT"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rei-das-caixas.vercel.app"),
@@ -22,10 +22,10 @@ export const metadata: Metadata = {
   other: { "instagram:site": "@rei_das_caixas", "instagram:creator": "@rei_das_caixas" },
 };
 
-export const viewport: Viewport = { themeColor: "#3B2A1E" };
+export const viewport: Viewport = { themeColor: "#241912" };
 export const revalidate = 60;
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const reviews = await getAvaliacoesPublicas();
-  return <html lang="pt-BR"><body className={`${inter.variable} ${lora.variable} font-texto`}><FavoritesProvider><Header />{children}<Footer /><FavoritesBar /><FloatingWhatsApp /><ReviewPopup reviews={reviews} /></FavoritesProvider></body></html>;
+  return <html lang="pt-BR"><body className={`${inter.variable} ${fraunces.variable} font-texto`}><FavoritesProvider><Header />{children}<Footer /><FavoritesBar /><FloatingWhatsApp /><ReviewPopup reviews={reviews} /></FavoritesProvider></body></html>;
 }

@@ -7,6 +7,7 @@ type ImagePlaceholderProps = {
   text?: string;
   className?: string;
   sizes?: string;
+  priority?: boolean;
 };
 
 export default function ImagePlaceholder({
@@ -15,19 +16,18 @@ export default function ImagePlaceholder({
   text = "Foto em breve",
   className = "",
   sizes = "100vw",
+  priority = false,
 }: ImagePlaceholderProps) {
   return (
     <div
-      className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl ${
-        image ? "bg-creme" : "border-2 border-dashed border-[#c7a77e] bg-[#ead8c2]"
-      } ${className}`}
+      className={`relative flex ${/(^|\s)aspect-/.test(className) ? "" : "aspect-[4/3]"} w-full items-center justify-center overflow-hidden rounded-2xl bg-areia ${className}`}
     >
       {image ? (
-        <Image src={image} alt={alt} fill className="object-cover transition-transform duration-300" sizes={sizes} />
+        <Image src={image} alt={alt} fill className="object-cover transition-transform duration-300" sizes={sizes} priority={priority} />
       ) : (
-        <div role="img" aria-label={`${alt}: ${text}`} className="flex flex-col items-center gap-3 px-4 text-center text-marrom-escuro/80">
-          <ImageIcon aria-hidden="true" className="h-10 w-10" strokeWidth={1.5} />
-          <span className="text-sm font-medium">{text}</span>
+        <div role="img" aria-label={`${alt}: ${text}`} className="flex flex-col items-center gap-3 px-4 text-center text-tinta/45">
+          <ImageIcon aria-hidden="true" className="h-9 w-9" strokeWidth={1.3} />
+          <span className="text-xs font-medium uppercase tracking-[0.16em]">{text}</span>
         </div>
       )}
     </div>

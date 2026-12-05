@@ -1,9 +1,11 @@
+import { PinIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 export const loja = defineType({
   name: "loja",
   title: "Loja",
   type: "document",
+  icon: PinIcon,
   fields: [
     defineField({
       name: "unidade",

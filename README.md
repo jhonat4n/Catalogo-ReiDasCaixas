@@ -42,12 +42,24 @@ Para moderar uma avaliação, abra **Avaliação** no Studio, revise o comentár
 site exibe somente avaliações aprovadas com 4 ou 5 estrelas, apenas em telas desktop;
 notas de 1 a 3 continuam disponíveis no Studio para análise interna.
 
-No menu do Studio, **Produtos** e **Galeria** aparecem no início para facilitar o acesso.
+O Studio abre no **Painel**, uma tela inicial com os números da loja (produtos publicados,
+em destaque, sem foto, indisponíveis, fotos da galeria e avaliações aguardando aprovação),
+atalhos para criar produto ou foto e a lista dos produtos editados recentemente. Cada
+número leva direto à lista filtrada correspondente.
+
+Na aba **Conteúdo**, o menu é organizado em seções: **Catálogo** (todos, em destaque,
+indisponíveis, sem foto e por categoria), **Galeria de fotos**, **Avaliações** (aguardando
+aprovação, aprovadas e todas), **Lojas** e **Categorias**. O formulário de produto é
+dividido nas abas **Informações**, **Fotos** e **Preço e disponibilidade**. O Studio usa as
+cores da marca e ocupa a tela inteira, sem o cabeçalho do site.
+
+Os arquivos de personalização ficam em `sanity/studio/` (`PainelTool.tsx`,
+`structure.ts`, `theme.ts` e `StudioIcon.tsx`).
 Campos obrigatórios são indicados pelo Studio e também explicados no próprio formulário.
 
 Para cadastrar um produto:
 
-1. Abra **Produtos** no menu lateral e clique em criar.
+1. No Painel, clique em **Novo produto** (ou abra **Catálogo → Todos os produtos** e clique em criar).
 2. Preencha o **Código / SKU** manualmente, se desejar (por exemplo, `APL-0042`). O código
    identifica a peça no catálogo e nos atendimentos via WhatsApp e deve ser único.
 3. Preencha nome, endereço do produto (slug), categoria, descrição e unidades disponíveis;

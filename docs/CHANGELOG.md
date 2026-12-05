@@ -1,5 +1,20 @@
 # Changelog
 
+- (2026-12-05) Novo visual mais sofisticado para o site, mantendo as cores da marca: títulos em
+  Fraunces, fundo marfim, rótulos com fio dourado, faixa superior com as lojas, cabeçalho que
+  encolhe ao rolar e rodapé reformulado. A página inicial ganhou hero editorial, diferenciais
+  com ícones, atalhos por categoria, chamada para corte a laser e cartões das duas lojas. Os
+  cards de produto agora usam foto vertical, troca para a segunda foto ao passar o mouse,
+  preço em reais formatado e botões discretos de pedido por loja. O catálogo recebeu busca
+  com ícone, filtro de categoria em botões e barra de filtros fixa no celular; a página do
+  produto ganhou trilha de navegação, galeria com foto principal ampliada e bloco de pedido
+  pelo WhatsApp.
+
+- (2026-12-05) Sanity Studio reorganizado: tela inicial **Painel** com indicadores e atalhos,
+  menu em seções (Catálogo, Galeria de fotos, Avaliações, Lojas, Categorias) com listas
+  filtradas, ícones nos tipos, abas no formulário de produto, ordenações, tema com as cores da
+  marca e Studio em tela cheia. Nomes de campos, tipos e documentos existentes foram mantidos.
+
 - (2026-09-25) Facilitado o cadastro no Sanity Studio: Produtos e Galeria agora aparecem
   primeiro no menu; formulários de produto e foto da galeria explicam os campos obrigatórios
   e como adicionar imagens; prévias de produtos mostram nome, foto, código e categoria quando
