@@ -313,14 +313,16 @@ body {
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: translate3d(0, calc(var(--h) / -2 - var(--t)), calc(var(--d) / -2 - var(--t))) rotateX(calc(var(--abertura, 0) * 1deg));
+  /* Dobradiça na aresta inferior traseira da tampa, por fora da caixa: ao abrir, nenhuma
+     parte da tampa entra na caixa. */
+  transform: translate3d(0, calc(var(--h) / -2 - var(--t) + var(--saia)), calc(var(--d) / -2 - var(--t))) rotateX(calc(var(--abertura, 0) * 1deg));
 }
 .caixa3d-tampa-topo,
 .caixa3d-tampa-baixo {
   width: var(--lw);
   height: var(--ld);
   left: calc(var(--lw) / -2);
-  top: 0;
+  top: calc(var(--saia) * -1);
   transform-origin: 50% 0;
   display: grid;
   place-items: center;
@@ -344,7 +346,7 @@ body {
   width: var(--lw);
   height: var(--saia);
   left: calc(var(--lw) / -2);
-  top: 0;
+  top: calc(var(--saia) * -1);
 }
 .caixa3d-tampa-frente {
   transform: translateZ(var(--ld));
@@ -354,7 +356,7 @@ body {
   --sombra: 0.18;
   width: var(--ld);
   height: var(--saia);
-  top: 0;
+  top: calc(var(--saia) * -1);
   transform-origin: 0 0;
   transform: rotateY(-90deg);
 }
