@@ -1,5 +1,11 @@
 # Changelog
 
+- (2026-12-05) Adicionada à página inicial a seção "Do MDF ao presente" (`components/CaixaScroll3D.tsx`):
+  uma caixa de MDF em 3D feita só com CSS que gira, abre a tampa (dobradiça por fora da caixa) e
+  mostra o logo conforme o cliente rola a página, e no fim sai voando da tela. Tem textura de MDF
+  cru, bordas queimadas do corte a laser, encaixes nos cantos, paredes com espessura e gravações.
+  Três frases acompanham as etapas. Para quem prefere menos movimento, a caixa fica parada e aberta.
+
 - (2026-12-05) Removida a faixa branca que aparecia ao rolar além do topo, do fim ou das laterais
   da página: o `html` agora usa o mesmo fundo marfim do site e o efeito elástico de rolagem nas
   bordas foi desativado (`overscroll-behavior: none`), com corte de transbordo horizontal.

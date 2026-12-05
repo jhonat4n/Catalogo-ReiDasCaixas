@@ -89,7 +89,7 @@ body {
    As bordas cortadas a laser ficam queimadas (marrom-escuro) e os cantos mostram os
    encaixes tipo "dente" das caixas de MDF. As paredes têm espessura (--t). */
 .caixa3d-palco {
-  --w: clamp(160px, 21vw, 280px);
+  --w: clamp(140px, 16vw, 220px);
   --h: calc(var(--w) * 0.62);
   --d: var(--w);
   --t: max(4px, calc(var(--w) * 0.024));
@@ -102,7 +102,7 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  height: clamp(300px, 58vh, 560px);
+  height: clamp(260px, 46vh, 440px);
   perspective: 1400px;
   perspective-origin: 50% 35%;
 }

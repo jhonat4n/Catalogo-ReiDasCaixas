@@ -73,7 +73,7 @@ export default function CaixaScroll3D() {
   }, [reduzido]);
 
   return (
-    <section ref={sectionRef} aria-label="Do MDF ao presente" className={reduzido ? "relative" : "relative h-[320vh]"}>
+    <section ref={sectionRef} aria-label="Do MDF ao presente" className={reduzido ? "relative" : "relative h-[200vh]"}>
       <div ref={sceneRef} className={`caixa3d-cena ${reduzido ? "relative py-20" : "sticky top-0 h-[100svh]"} flex items-center overflow-hidden`}>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_55%,rgba(255,198,41,0.16),transparent_60%)]" aria-hidden="true" />
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
@@ -81,7 +81,7 @@ export default function CaixaScroll3D() {
             {legendas.map((legenda, index) => (
               <div key={legenda.titulo} className="col-start-1 row-start-1 transition-opacity duration-150" style={{ opacity: `var(--legenda-${index}, ${index === 0 ? 1 : 0})`, transform: `translateY(calc((1 - var(--legenda-${index}, ${index === 0 ? 1 : 0})) * 14px))` }}>
                 <p className="rotulo justify-center lg:justify-start">0{index + 1} — Do MDF ao presente</p>
-                <h2 className="mt-4 font-titulo text-3xl leading-tight text-tinta sm:text-5xl">{legenda.titulo}</h2>
+                <h2 className="mt-4 font-titulo text-3xl leading-tight text-tinta sm:text-4xl">{legenda.titulo}</h2>
                 <p className="mx-auto mt-4 max-w-md leading-7 text-tinta/60 lg:mx-0">{legenda.texto}</p>
               </div>
             ))}
