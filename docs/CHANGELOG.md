@@ -1,5 +1,9 @@
 # Changelog
 
+- (2026-12-05) Removida a faixa branca que aparecia ao rolar além do topo, do fim ou das laterais
+  da página: o `html` agora usa o mesmo fundo marfim do site e o efeito elástico de rolagem nas
+  bordas foi desativado (`overscroll-behavior: none`), com corte de transbordo horizontal.
+
 - (2026-12-05) Novo visual mais sofisticado para o site, mantendo as cores da marca: títulos em
   Fraunces, fundo marfim, rótulos com fio dourado, faixa superior com as lojas, cabeçalho que
   encolhe ao rolar e rodapé reformulado. A página inicial ganhou hero editorial, diferenciais

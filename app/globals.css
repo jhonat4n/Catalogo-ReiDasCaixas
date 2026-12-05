@@ -10,8 +10,13 @@
   box-sizing: border-box;
 }
 
+/* Fundo marfim também no html e sem o efeito elástico nas bordas,
+   para não aparecer faixa branca ao rolar além do topo, do fim ou das laterais. */
 html {
   scroll-behavior: smooth;
+  background: #faf6f0;
+  overscroll-behavior: none;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -32,6 +37,8 @@ html {
 body {
   margin: 0;
   background: #faf6f0;
+  overscroll-behavior: none;
+  overflow-x: clip;
   color: #3b2a1e;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
