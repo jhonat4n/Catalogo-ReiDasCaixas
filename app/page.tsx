@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import CaixaScroll3D from "@/components/CaixaScroll3D";
 import FeatureStrip from "@/components/FeatureStrip";
 import HeroCarousel from "@/components/HeroCarousel";
 import ProductGrid from "@/components/ProductGrid";
@@ -43,6 +44,8 @@ export default async function Home() {
     </section>
 
     <FeatureStrip />
+
+    <CaixaScroll3D />
 
     {categories.length > 0 && <section aria-labelledby="categorias" className="mx-auto max-w-7xl px-6 pt-20 lg:px-10">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
