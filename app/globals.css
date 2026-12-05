@@ -84,14 +84,21 @@ body {
   }
 }
 
-/* ---------- Caixa de MDF 3D (components/CaixaScroll3D.tsx) ---------- */
+/* ---------- Caixa de MDF 3D (components/CaixaScroll3D.tsx) ----------
+   Textura de MDF cru: cor uniforme, fibras finas (ruído) e manchas suaves de densidade.
+   As bordas cortadas a laser ficam queimadas (marrom-escuro) e os cantos mostram os
+   encaixes tipo "dente" das caixas de MDF. As paredes têm espessura (--t). */
 .caixa3d-palco {
   --w: clamp(160px, 21vw, 280px);
   --h: calc(var(--w) * 0.62);
   --d: var(--w);
-  --lw: calc(var(--w) + 8px);
-  --ld: calc(var(--d) + 8px);
-  --saia: calc(var(--h) * 0.22);
+  --t: max(4px, calc(var(--w) * 0.024));
+  --lw: calc(var(--w) + var(--t) * 2);
+  --ld: calc(var(--d) + var(--t) * 2);
+  --saia: calc(var(--h) * 0.24);
+  --queimado: #4b2d18;
+  --ruido: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27200%27 height=%27200%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%271.1%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.32 0 0 0 0 0.2 0 0 0 0 0.09 0 0 0 0.62 -0.12%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");
+  --manchas: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27%3E%3Cfilter id=%27m%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.012%27 numOctaves=%272%27 seed=%277%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.45 0 0 0 0 0.28 0 0 0 0 0.12 0 0 0 0.5 -0.1%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23m)%27/%3E%3C/svg%3E");
   position: relative;
   display: grid;
   place-items: center;
@@ -107,7 +114,7 @@ body {
   height: calc(var(--w) * 0.28);
   translate: -50% 0;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(36, 25, 18, 0.32), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(36, 25, 18, 0.34), transparent 70%);
   filter: blur(6px);
   opacity: calc(1 - var(--saida, 0) * 1.4);
   transform: scale(calc(1 - var(--saida, 0) * 0.6));
@@ -130,18 +137,42 @@ body {
   overflow: hidden;
 }
 .mdf {
-  background-color: #d6ad7e;
-  background-image:
-    repeating-linear-gradient(93deg, rgba(120, 78, 38, 0.08) 0 2px, transparent 2px 9px),
-    repeating-linear-gradient(87deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 14px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.05));
-  box-shadow: inset 0 0 0 1.5px rgba(110, 68, 32, 0.38);
+  background-color: #c9a37a;
+  background-image: var(--ruido), var(--manchas),
+    linear-gradient(155deg, rgba(255, 244, 228, 0.22), rgba(255, 244, 228, 0) 45%, rgba(70, 40, 18, 0.1));
+  background-size: 200px 200px, 300px 300px, 100% 100%;
+  box-shadow: inset 0 0 0 0.75px rgba(75, 45, 24, 0.55);
 }
 .mdf::after {
   content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: rgba(36, 25, 18, var(--sombra, 0));
+}
+/* Lado interno: MDF um pouco mais escuro e sem luz direta. */
+.mdf-interno {
+  background-color: #b48d63;
+  --sombra: 0.22;
+}
+/* Encaixes nos cantos verticais: blocos queimados alternados (topo da outra parede). */
+.junta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, var(--queimado) 0 calc(var(--h) / 5), transparent calc(var(--h) / 5) calc(var(--h) * 2 / 5));
+  background-position: 0 var(--junta-desloc, 0px);
+  -webkit-mask: linear-gradient(90deg, #000 0 var(--t), transparent var(--t) calc(100% - var(--t)), #000 calc(100% - var(--t)));
+  mask: linear-gradient(90deg, #000 0 var(--t), transparent var(--t) calc(100% - var(--t)), #000 calc(100% - var(--t)));
+  opacity: 0.85;
+}
+.junta-desloc {
+  --junta-desloc: calc(var(--h) / 5);
+}
+/* Borda de corte a laser (espessura da chapa vista de cima). */
+.borda-laser {
+  position: absolute;
+  background: linear-gradient(90deg, #3f2513, #5b3820 50%, #3f2513);
 }
 .caixa3d-frente,
 .caixa3d-tras {
@@ -154,13 +185,6 @@ body {
   transform: translateZ(calc(var(--d) / 2));
   display: grid;
   place-items: center;
-}
-.caixa3d-frente::before {
-  content: "";
-  position: absolute;
-  inset: 9%;
-  border: 1px solid rgba(92, 52, 24, 0.28);
-  border-radius: 4px;
 }
 .caixa3d-tras {
   --sombra: 0.12;
@@ -189,13 +213,86 @@ body {
   top: calc(var(--d) / -2);
   transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
 }
+/* Paredes internas, recuadas pela espessura da chapa. */
+.caixa3d-in-frente,
+.caixa3d-in-tras {
+  width: calc(var(--w) - var(--t) * 2);
+  height: var(--h);
+  left: calc((var(--w) - var(--t) * 2) / -2);
+  top: calc(var(--h) / -2);
+}
+.caixa3d-in-frente {
+  transform: translateZ(calc(var(--d) / 2 - var(--t))) rotateY(180deg);
+}
+.caixa3d-in-tras {
+  --sombra: 0.1;
+  transform: translateZ(calc(var(--d) / -2 + var(--t)));
+}
+.caixa3d-in-esquerda,
+.caixa3d-in-direita {
+  width: calc(var(--d) - var(--t) * 2);
+  height: var(--h);
+  left: calc((var(--d) - var(--t) * 2) / -2);
+  top: calc(var(--h) / -2);
+}
+.caixa3d-in-esquerda {
+  --sombra: 0.16;
+  transform: rotateY(90deg) translateZ(calc(var(--w) / -2 + var(--t)));
+}
+.caixa3d-in-direita {
+  --sombra: 0.3;
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / -2 + var(--t)));
+}
+.caixa3d-in-fundo {
+  --sombra: 0.34;
+  width: calc(var(--w) - var(--t) * 2);
+  height: calc(var(--d) - var(--t) * 2);
+  left: calc((var(--w) - var(--t) * 2) / -2);
+  top: calc((var(--d) - var(--t) * 2) / -2);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / -2 + var(--t)));
+}
+/* Bordas superiores das paredes. */
+.caixa3d-borda-frente,
+.caixa3d-borda-tras {
+  width: var(--w);
+  height: var(--t);
+  left: calc(var(--w) / -2);
+  top: calc(var(--t) / -2);
+}
+.caixa3d-borda-frente {
+  transform: translateY(calc(var(--h) / -2)) translateZ(calc(var(--d) / 2 - var(--t) / 2)) rotateX(90deg);
+}
+.caixa3d-borda-tras {
+  transform: translateY(calc(var(--h) / -2)) translateZ(calc(var(--d) / -2 + var(--t) / 2)) rotateX(90deg);
+}
+.caixa3d-borda-esquerda,
+.caixa3d-borda-direita {
+  width: var(--t);
+  height: var(--d);
+  left: calc(var(--t) / -2);
+  top: calc(var(--d) / -2);
+}
+.caixa3d-borda-esquerda {
+  transform: translateX(calc(var(--w) / -2 + var(--t) / 2)) translateY(calc(var(--h) / -2)) rotateX(90deg);
+}
+.caixa3d-borda-direita {
+  transform: translateX(calc(var(--w) / 2 - var(--t) / 2)) translateY(calc(var(--h) / -2)) rotateX(90deg);
+}
+/* Gravação a laser: traço queimado, levemente esfumado. */
 .caixa3d-gravura {
   position: relative;
+  display: grid;
+  place-items: center;
+  width: 82%;
+  height: 72%;
+  border: 1.5px solid rgba(75, 45, 24, 0.55);
+  border-radius: 6px;
+  box-shadow: 0 0 1.5px rgba(75, 45, 24, 0.45), inset 0 0 1.5px rgba(75, 45, 24, 0.45);
   font-family: var(--font-titulo), Georgia, serif;
   font-style: italic;
   font-size: calc(var(--w) * 0.1);
-  color: rgba(92, 52, 24, 0.62);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: rgba(70, 40, 20, 0.82);
+  text-shadow: 0 0 1.2px rgba(70, 40, 20, 0.55);
   white-space: nowrap;
 }
 .caixa3d-logo {
@@ -216,33 +313,40 @@ body {
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: translate3d(0, calc(var(--h) / -2 - 1px), calc(var(--d) / -2 - 4px)) rotateX(calc(var(--abertura, 0) * 1deg));
+  transform: translate3d(0, calc(var(--h) / -2 - var(--t)), calc(var(--d) / -2 - var(--t))) rotateX(calc(var(--abertura, 0) * 1deg));
 }
-.caixa3d-tampa-topo {
-  --sombra: -0.05;
+.caixa3d-tampa-topo,
+.caixa3d-tampa-baixo {
   width: var(--lw);
   height: var(--ld);
   left: calc(var(--lw) / -2);
   top: 0;
   transform-origin: 50% 0;
-  transform: rotateX(90deg);
   display: grid;
   place-items: center;
 }
-.caixa3d-tampa-topo::after {
-  background: rgba(255, 255, 255, 0.08);
+.caixa3d-tampa-topo {
+  transform: rotateX(90deg);
+}
+.caixa3d-tampa-baixo {
+  --sombra: 0.28;
+  transform: translateY(var(--t)) rotateX(90deg);
 }
 .caixa3d-coroa {
   position: relative;
-  font-size: calc(var(--w) * 0.2);
-  color: rgba(92, 52, 24, 0.45);
-  transform: rotate(180deg);
+  width: calc(var(--w) * 0.26);
+  height: auto;
+  color: rgba(70, 40, 20, 0.75);
+  filter: drop-shadow(0 0 1px rgba(70, 40, 20, 0.45));
 }
-.caixa3d-tampa-frente {
+.caixa3d-tampa-frente,
+.caixa3d-tampa-tras {
   width: var(--lw);
   height: var(--saia);
   left: calc(var(--lw) / -2);
   top: 0;
+}
+.caixa3d-tampa-frente {
   transform: translateZ(var(--ld));
 }
 .caixa3d-tampa-esquerda,

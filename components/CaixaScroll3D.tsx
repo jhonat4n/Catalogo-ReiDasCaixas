@@ -91,23 +91,34 @@ export default function CaixaScroll3D() {
             <div className="caixa3d-voo">
               <div className="caixa3d-caixa">
                 <div className="caixa3d-face mdf caixa3d-fundo" />
-                <div className="caixa3d-face mdf caixa3d-tras" />
-                <div className="caixa3d-face mdf caixa3d-esquerda" />
-                <div className="caixa3d-face mdf caixa3d-direita" />
-                <div className="caixa3d-face mdf caixa3d-frente">
+                <div className="caixa3d-face mdf mdf-interno caixa3d-in-fundo" />
+                <div className="caixa3d-face mdf junta caixa3d-tras" />
+                <div className="caixa3d-face mdf junta junta-desloc caixa3d-esquerda" />
+                <div className="caixa3d-face mdf junta junta-desloc caixa3d-direita" />
+                <div className="caixa3d-face mdf mdf-interno caixa3d-in-tras" />
+                <div className="caixa3d-face mdf mdf-interno caixa3d-in-esquerda" />
+                <div className="caixa3d-face mdf mdf-interno caixa3d-in-direita" />
+                <div className="caixa3d-face mdf mdf-interno caixa3d-in-frente" />
+                <div className="caixa3d-face mdf junta caixa3d-frente">
                   <span className="caixa3d-gravura">Rei das Caixas</span>
                 </div>
+                <div className="borda-laser caixa3d-borda-frente" />
+                <div className="borda-laser caixa3d-borda-tras" />
+                <div className="borda-laser caixa3d-borda-esquerda" />
+                <div className="borda-laser caixa3d-borda-direita" />
                 <div className="caixa3d-logo">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/images/Logo.png" alt="" />
                 </div>
                 <div className="caixa3d-tampa">
+                  <div className="caixa3d-face mdf mdf-interno caixa3d-tampa-baixo" />
                   <div className="caixa3d-face mdf caixa3d-tampa-topo">
-                    <span className="caixa3d-coroa">♛</span>
+                    <svg className="caixa3d-coroa" viewBox="0 0 64 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round"><path d="M8 38 4 12l15 12 13-18 13 18 15-12-4 26Z" /><path d="M8 44h48" /><circle cx="4" cy="11" r="2.5" /><circle cx="32" cy="5" r="2.5" /><circle cx="60" cy="11" r="2.5" /></svg>
                   </div>
-                  <div className="caixa3d-face mdf caixa3d-tampa-frente" />
-                  <div className="caixa3d-face mdf caixa3d-tampa-esquerda" />
-                  <div className="caixa3d-face mdf caixa3d-tampa-direita" />
+                  <div className="caixa3d-face mdf caixa3d-tampa-tras" />
+                  <div className="caixa3d-face mdf junta caixa3d-tampa-frente" />
+                  <div className="caixa3d-face mdf junta junta-desloc caixa3d-tampa-esquerda" />
+                  <div className="caixa3d-face mdf junta junta-desloc caixa3d-tampa-direita" />
                 </div>
               </div>
             </div>
